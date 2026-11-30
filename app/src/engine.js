@@ -477,17 +477,17 @@
     E.emit(s, 'boost', { id });
   };
 
-  E.bestBuy = function (s) {
+  E.rankBuys = function (s) {
     const c = E.cache(s);
-    let best = null, bestScore = Infinity;
-    for (const p of P) {
+    return P.map(p => {
       const cost = E.unitCost(s, p.id);
       const o = s.owned[p.id] || 0;
       const gain = p.prod * c.prodMult[p.id] * c.global * ((E.milestoneCount(o + 1) > E.milestoneCount(o)) ? (o + 1) * 2 - o : 1);
-      const score = cost / Math.max(gain, 1e-300);
-      if (score < bestScore) { bestScore = score; best = p.id; }
-    }
-    return best;
+      return { id: p.id, score: cost / Math.max(gain, 1e-300) };
+    }).sort((a, b) => a.score - b.score).map(x => x.id);
+  };
+  E.bestBuy = function (s) {
+    return E.rankBuys(s)[0] || null;
   };
 
   E.autoStep = function (s) {
@@ -504,9 +504,12 @@
         const id = E.bestBuy(s);
         if (!id) break;
         if (mode === 'best') { if (E.unitCost(s, id) > s.honey) break; E.buy(s, id, 1); continue; }
-        const n = E.buyAmount(s, id, mode);
-        if (n < 1 || E.cost(s, id, n) > s.honey) break;
-        E.buy(s, id, n);
+        let bought = false;
+        for (const pid of E.rankBuys(s)) {
+          const n = E.buyAmount(s, pid, mode);
+          if (n >= 1 && E.cost(s, pid, n) <= s.honey && E.buy(s, pid, n)) { bought = true; break; }
+        }
+        if (!bought) break;
       }
     }
     if (lvl >= 3 && s.auto.swarm) {

@@ -1,7 +1,7 @@
 (function (root) {
   const BZ = root.BZ = root.BZ || {};
 
-  BZ.VERSION = '3.5.0';
+  BZ.VERSION = '3.6.0';
 
   BZ.PRODUCERS = [
     { id: 'worker', cost: 15, prod: 0.15, name: { en: 'Worker bee', fr: 'Abeille ouvrière' } },
@@ -250,6 +250,11 @@
   BZ.LEAGUE_QUEST_COUNT = 4;
   BZ.LEAGUE_QUEST_GROW = 0.2;
   BZ.CHANGELOG = [
+    { v: '3.6.0', items: [
+      { icon: 'hive', en: 'Auto-buy in Next mode now buys the best producer first, then keeps buying the others while the best one is out of reach.', fr: 'L’achat automatique en mode Palier achète d’abord le meilleur producteur, puis continue avec les autres tant que le meilleur reste trop cher.' },
+      { icon: 'jelly', en: 'Queen skills now have a Max button that buys every level you can afford at once.', fr: 'Les compétences de la reine ont maintenant un bouton Max qui achète d’un coup tous les niveaux abordables.' },
+      { icon: 'sparkle', en: 'On large screens, the loading screen now shows the latest news, teasers and tips on its sides.', fr: 'Sur grand écran, l’écran de chargement affiche maintenant les nouveautés, des avant-goûts et des astuces sur les côtés.' }
+    ] },
     { v: '3.5.0', items: [
       { icon: 'star', en: 'New players now get a short guided tutorial that shows what to tap and buy first, and explains royal jelly and crowns.', fr: 'Les nouveaux joueurs ont maintenant un court tutoriel guidé qui montre quoi toucher et acheter en premier, et explique la gelée royale et les couronnes.' },
       { icon: 'globe', en: 'Something much bigger now hides in the fog...', fr: 'Quelque chose de bien plus grand se cache maintenant dans la brume...' }

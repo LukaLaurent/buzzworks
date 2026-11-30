@@ -418,7 +418,7 @@
       const cost = E.queenCost(s, q.id);
       const qlock = E.queenLocked(s, q.id);
       h += '<div class="skill' + (qlock ? ' qlock' : '') + '"><div class="top"><b>' + n(q.name) + '</b><span class="badge ' + (lvl ? 'b-orange' : 'b-grey') + '">' + (maxed ? t('maxed') : t('level', { n: lvl })) + '</span></div><small>' + n(q.desc) + '</small>' +
-        (qlock ? '<button class="btn btn-outline btn-sm off">' + ic('lock') + t('mind_locked', { n: E.queenNeed(s, q.id) }) + '</button>' : maxed ? '' : '<button class="btn btn-outline btn-sm' + (s.rj < cost ? ' off' : '') + '" data-act="queen" data-arg="' + q.id + '" data-rj="' + cost + '">' + ic('jelly') + t('cost_rj', { v: F.num(cost, { int: true }) }) + '</button>') + '</div>';
+        (qlock ? '<button class="btn btn-outline btn-sm off">' + ic('lock') + t('mind_locked', { n: E.queenNeed(s, q.id) }) + '</button>' : maxed ? '' : '<div class="skill-buy"><button class="btn btn-outline btn-sm' + (s.rj < cost ? ' off' : '') + '" data-act="queen" data-arg="' + q.id + '" data-rj="' + cost + '">' + ic('jelly') + t('cost_rj', { v: F.num(cost, { int: true }) }) + '</button><button class="btn btn-primary btn-sm' + (s.rj < cost ? ' off' : '') + '" data-act="queenmax" data-arg="' + q.id + '" data-rj="' + cost + '">' + t('buy_all') + '</button></div>') + '</div>';
     }
     h += '</div></div>';
     const pc = E.pendingCrowns(s);
@@ -604,6 +604,7 @@
       case 'swarm': G.askSwarm(); break;
       case 'coronate': G.askCoronate(); break;
       case 'queen': G.buyQueen(arg); break;
+      case 'queenmax': G.buyQueen(arg, true); break;
       case 'swarmat': G.main.auto.swarmAt = +arg; UI.render(); break;
       case 'prodmode': G.main.auto.prodMode = isNaN(+arg) ? arg : +arg; BZ.Audio.play('click'); UI.render(); G.save(); break;
       case 'streak': G.claimStreak(); break;

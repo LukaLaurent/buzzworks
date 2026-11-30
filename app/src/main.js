@@ -355,8 +355,10 @@
       }
     });
   };
-  G.buyQueen = function (id) {
-    if (E.buyQueen(G.main, id)) { A.play('upgrade'); UI.render(); G.save(); }
+  G.buyQueen = function (id, all) {
+    let k = 0;
+    while (E.buyQueen(G.main, id)) { k++; if (!all || k >= 10000) break; }
+    if (k) { A.play('upgrade'); UI.render(); G.save(); }
     else A.play('error');
   };
 
@@ -701,6 +703,7 @@
       applySettings();
       setLoad(0.35, t('loading'));
       UI.init(G);
+      if (BZ.SplashSide) BZ.SplashSide.init();
       UI.initExt(G);
       Scene.init(document.getElementById('scene'), {
         tap: (x, y) => G.tapAt(x, y),

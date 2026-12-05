@@ -132,7 +132,7 @@
     const feats = [['hive', 'ab_f1'], ['worker', 'ab_f2'], ['globe', 'ab_f3'], ['league', 'ab_f4'], ['calendar', 'ab_f5'], ['star', 'ab_f6']];
     h += '<div class="ab-feats">' + feats.map(x => '<div class="ab-feat"><span>' + ic(x[0]) + '</span><small>' + t(x[1]) + '</small></div>').join('') + '</div>';
     const ext0 = (BZ.CONFIG && BZ.CONFIG.platform) !== 'crazygames';
-    h += '<div class="card ab-made"><div class="ab-nova">' + UI.fox('happy') + '</div><div class="txt"><b>' + t('ab_made') + '</b><small class="by">Luka LAURENT</small></div>' + (ext0 ? '<a class="btn btn-primary ab-visit" href="https://novafox.fr" target="_blank" rel="noopener">' + ic('globe') + t('ab_visit') + '</a>' : '') + '</div>';
+    h += '<div class="card ab-made"><div class="ab-nova">' + UI.fox('happy') + '</div><div class="txt"><b>' + t('ab_made') + '</b><small class="by">NovaFox</small></div>' + (ext0 ? '<a class="btn btn-primary ab-visit" href="https://novafox.fr" target="_blank" rel="noopener">' + ic('globe') + t('ab_visit') + '</a>' : '') + '</div>';
     h += '<div class="ab-links">' + (BZ.Feedback && BZ.Feedback.available() ? '<button class="btn btn-ghost" data-fb="open">' + ic('bug') + t('fb_btn') + '</button>' : '') + '<button class="btn btn-ghost" data-gd="open">' + ic('star') + t('gd_tab') + '</button><button class="btn btn-ghost" data-act="whatsnew">' + ic('sparkle') + t('new_btn') + '</button>' + (BZ.Dev && BZ.Dev.ok ? '<button class="btn btn-outline dev-open" data-dev="open">' + ic('settings') + 'Developer options</button>' : '') + '</div>';
     if (BZ.Dev) BZ.Dev.check();
     return h;

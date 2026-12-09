@@ -3,6 +3,7 @@
 
   const S = {
     en: {
+      fs_on: 'Full screen', fs_off: 'Exit full screen',
       scouts: 'Scout flights', scouts_d: 'Send scouts out. They come back with honey, gems and sometimes a bee.', scout_flying: 'Back in {t}', scout_back: 'Back home', scout_send: 'Send', scout_reward: '+{h} honey  ·  +{g} gems',
       compare: 'Compare', compare_title: 'Compare with a friend', compare_text: 'Paste the result your friend shared.', compare_bad: 'This result code is not valid', compare_day: 'Rush of {d}', compare_friend: 'Friend', compare_you: 'You', compare_win: 'You win by {v}', compare_lose: 'Your friend leads by {v}', compare_tie: 'A perfect tie', compare_none: 'You have no score for that day',
       crown_title: 'Crowns', crown_bonus: 'x{m} honey  ·  +{r} royal jelly', crown_pending: 'Coronation now for {v} {c}', crown_next: 'Next crown at {v} royal jelly earned in total', crown_locked: 'Earn {v} royal jelly in total to unlock coronations', coronate: 'Coronation', coronate_title: 'Hold a coronation?', coronate_text: 'Royal jelly, queen skills and the current swarm reset. You keep crowns, bees, trophies and gems, and gain {v} crowns.', coronate_done: 'Coronation. +{v} {c}', perks: 'Crown perks', perk_at: '{n} crowns', tg_crown: 'Earn {v} crowns', st_crowns: 'Crowns',
@@ -54,6 +55,7 @@
       powered: 'Powered by Nova', loading: 'Loading', tutorial_1: 'Tap the comb to make honey', tutorial_2: 'Buy a worker bee to make honey on its own', tutorial_3: 'Catch lucky bees for big bonuses'
     },
     fr: {
+      fs_on: 'Plein écran', fs_off: 'Quitter le plein écran',
       scouts: 'Vols d\'éclaireuses', scouts_d: 'Envoyez des éclaireuses. Elles reviennent avec du miel, des gemmes et parfois une abeille.', scout_flying: 'Retour dans {t}', scout_back: 'De retour', scout_send: 'Envoyer', scout_reward: '+{h} de miel  ·  +{g} gemmes',
       compare: 'Comparer', compare_title: 'Comparer avec un ami', compare_text: 'Collez le résultat partagé par votre ami.', compare_bad: 'Ce code de résultat n\'est pas valide', compare_day: 'Course du {d}', compare_friend: 'Ami', compare_you: 'Vous', compare_win: 'Vous gagnez de {v}', compare_lose: 'Votre ami mène de {v}', compare_tie: 'Égalité parfaite', compare_none: 'Vous n\'avez pas de score ce jour-là',
       crown_title: 'Couronnes', crown_bonus: 'Miel x{m}  ·  +{r} de gelée royale', crown_pending: 'Couronnement maintenant pour {v} {c}', crown_next: 'Prochaine couronne à {v} gelées gagnées au total', crown_locked: 'Gagnez {v} gelées royales au total pour débloquer les couronnements', coronate: 'Couronnement', coronate_title: 'Organiser un couronnement ?', coronate_text: 'La gelée royale, les compétences et l\'essaim en cours repartent de zéro. Vous gardez couronnes, abeilles, trophées et gemmes, et gagnez {v} couronnes.', coronate_done: 'Couronnement. +{v} {c}', perks: 'Avantages des couronnes', perk_at: '{n} couronnes', tg_crown: 'Gagner {v} couronnes', st_crowns: 'Couronnes',

@@ -1,7 +1,7 @@
 (function (root) {
   const BZ = root.BZ = root.BZ || {};
 
-  BZ.VERSION = '3.6.0';
+  BZ.VERSION = '3.6.1';
 
   BZ.PRODUCERS = [
     { id: 'worker', cost: 15, prod: 0.15, name: { en: 'Worker bee', fr: 'Abeille ouvrière' } },
@@ -250,6 +250,9 @@
   BZ.LEAGUE_QUEST_COUNT = 4;
   BZ.LEAGUE_QUEST_GROW = 0.2;
   BZ.CHANGELOG = [
+    { v: '3.6.1', items: [
+      { icon: 'expand', en: 'New full screen button at the top left of your hive. Tap it again or press Esc to leave.', fr: 'Nouveau bouton plein écran en haut à gauche de votre ruche. Touchez-le à nouveau ou appuyez sur Échap pour en sortir.' }
+    ] },
     { v: '3.6.0', items: [
       { icon: 'hive', en: 'Auto-buy in Next mode now buys the best producer first, then keeps buying the others while the best one is out of reach.', fr: 'L’achat automatique en mode Palier achète d’abord le meilleur producteur, puis continue avec les autres tant que le meilleur reste trop cher.' },
       { icon: 'jelly', en: 'Queen skills now have a Max button that buys every level you can afford at once.', fr: 'Les compétences de la reine ont maintenant un bouton Max qui achète d’un coup tous les niveaux abordables.' },

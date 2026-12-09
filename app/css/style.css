@@ -1354,3 +1354,5 @@ button.bee.core-card:hover { transform: translateY(-2px); }
 .ss-dots button.on { width: 20px; background: #F28C28; }
 .ss-eyes { animation: wmdeye 5s infinite; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .ss-slide.on .ss-art > * { animation: none; } }
+.fs-fab { position: absolute; left: var(--sp-4); top: var(--sp-4); width: 40px; height: 40px; }
+.fs-fab .ic { width: 20px; height: 20px; }

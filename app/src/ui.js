@@ -109,6 +109,7 @@
     $('splashTip').textContent = t(tips[Math.floor(Math.random() * tips.length)]);
     $('menuBtn').innerHTML = ic('menu');
     $('menuBtn').onclick = () => drawer(true);
+    UI.fsInit();
     $('scrim').onclick = () => drawer(false);
     $('panel').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { e.stopPropagation(); UI.show(b.dataset.sub); } });
     $('panel').addEventListener('click', onPanelClick);
@@ -127,6 +128,22 @@
     addEventListener('resize', UI.fitTabs);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(UI.fitTabs);
   };
+  UI.fsInit = function () {
+    const d = document, b = $('fsBtn');
+    const isOn = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+    const app = () => !!navigator.standalone || ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia('(display-mode: ' + m + ')').matches);
+    const sync = () => { const ok = !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !app(), on = isOn(), l = t(on ? 'fs_off' : 'fs_on'); b.classList.toggle('hidden', !ok); b.innerHTML = ic(on ? 'shrink' : 'expand'); b.title = l; b.setAttribute('aria-label', l); };
+    b.onclick = () => {
+      if (isOn()) { const x = d.exitFullscreen || d.webkitExitFullscreen; const p = x && x.call(d); if (p && p.catch) p.catch(() => { }); return; }
+      const e = d.documentElement, r = e.requestFullscreen || e.webkitRequestFullscreen;
+      const p = r && r.call(e, { navigationUI: 'hide' });
+      if (p && p.catch) p.catch(() => { });
+    };
+    d.addEventListener('fullscreenchange', sync);
+    d.addEventListener('webkitfullscreenchange', sync);
+    UI.fsSync = sync;
+    sync();
+  };
   UI.fitTabs = function () {
     const bar = document.querySelector('.topbar'), tabs = $('tabs');
     if (!bar || !tabs) return;
@@ -139,6 +156,7 @@
   const visibleTabs = () => TABS.filter(x => x.id !== 'league' || (BZ.Cloud && BZ.Cloud.configured()));
   UI.buildChrome = function () {
     const TABS = visibleTabs();
+    if (UI.fsSync) UI.fsSync();
     $('brand').innerHTML = BZ.appIconSvg(28) + '<div><span>Buzz</span><b>works</b></div>';
     $('tabs').innerHTML = TABS.map(x => '<button data-tab="' + x.id + '" title="' + t('tab_' + x.id) + '" class="' + (x.id === page ? 'on' : '') + '">' + ic(x.icon) + '<span class="tl">' + t('tab_' + x.id) + '</span></button>').join('') + (UI.wnTabHtml ? UI.wnTabHtml() : '');
     $('tabs').querySelectorAll('button[data-tab]').forEach(b => { b.onclick = () => UI.show(b.dataset.tab); });
